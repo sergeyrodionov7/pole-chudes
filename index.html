@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111916">
+  <meta name="theme-color" content="#101c2a">
   <title>Поле чудес</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./game.js"></script>
@@ -11,9 +11,11 @@
 <body>
   <main class="studio">
     <header class="masthead">
-      <div class="brand"><span class="star" aria-hidden="true">✦</span> Игровая студия</div>
-      <span class="mode"><span aria-hidden="true"></span> Игра на одном экране</span>
+      <div class="brand"><span class="star" aria-hidden="true">❄</span> Новогодний выпуск</div>
+      <button id="sound" class="secondary sound-toggle" type="button" aria-pressed="true">Звук <span id="sound-state" aria-hidden="true">вкл.</span></button>
     </header>
+
+    <div class="garland" aria-hidden="true"></div>
 
     <div class="title-row">
       <h1>Поле <em>чудес</em></h1>
@@ -63,11 +65,20 @@
         <div class="wheel-frame" aria-hidden="true">
           <div class="pointer"></div>
           <div id="wheel" class="wheel">
-            <span class="wheel-hub">✦</span>
+            <span class="wheel-hub"></span>
           </div>
         </div>
         <button id="spin" class="primary spin" type="button" disabled>Крутить барабан</button>
         <p id="sector" class="sector">Барабан доступен после начала раунда</p>
+        <details class="sector-rules">
+          <summary>Особые секторы</summary>
+          <dl>
+            <div><dt>Банкрот</dt><dd>Обнуляет очки и передаёт ход.</dd></div>
+            <div><dt>0</dt><dd>Передаёт ход.</dd></div>
+            <div><dt>Буква</dt><dd>Можно открыть букву без очков.</dd></div>
+            <div><dt>Приз</dt><dd>Даёт приз и ещё одно вращение.</dd></div>
+          </dl>
+        </details>
       </section>
     </div>
   </main>
