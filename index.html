@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111916">
+  <title>Поле чудес</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <main class="studio">
+    <header class="masthead">
+      <div class="brand"><span class="star" aria-hidden="true">✦</span> Игровая студия</div>
+      <span class="mode"><span aria-hidden="true"></span> Игра на одном экране</span>
+    </header>
+
+    <div class="title-row">
+      <h1>Поле <em>чудес</em></h1>
+      <button id="restart" class="secondary" type="button" hidden>↻ Новый раунд</button>
+    </div>
+
+    <div class="stage">
+      <section id="setup" class="panel setup" aria-labelledby="setup-title">
+        <h2 id="setup-title">Подготовка раунда</h2>
+        <p class="intro">Ведущий заполняет форму, пока игроки не смотрят на экран.</p>
+        <form id="setup-form" autocomplete="off">
+          <div class="field">
+            <label for="secret">Секретное слово</label>
+            <input id="secret" type="password" placeholder="Например, калейдоскоп" pattern="[А-Яа-яЁё]{1,24}" maxlength="24" title="От 1 до 24 русских букв, без пробелов" required>
+          </div>
+          <div class="field">
+            <label for="hint">Подсказка</label>
+            <textarea id="hint" rows="2" maxlength="160" placeholder="Что поможет угадать слово?" required></textarea>
+          </div>
+          <div class="field count-field">
+            <label for="player-count">Количество игроков</label>
+            <select id="player-count">
+              <option>1</option><option>2</option><option selected>3</option>
+              <option>4</option><option>5</option><option>6</option>
+            </select>
+          </div>
+          <div id="player-fields" class="player-fields"></div>
+          <button type="submit" class="primary start">Начать раунд <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <section id="round" class="panel round" aria-labelledby="round-title" hidden>
+        <h2 id="round-title" tabindex="-1">Угадайте слово</h2>
+        <p id="clue" class="clue"></p>
+        <div id="word" class="word" role="group" aria-label="Загаданное слово"></div>
+        <div class="game-status" aria-live="polite">
+          <p id="feedback"></p>
+          <p id="turn"></p>
+        </div>
+        <div id="alphabet" class="alphabet" role="group" aria-label="Русский алфавит"></div>
+        <h3 class="scores-title">Счёт игроков</h3>
+        <ul id="scores" class="scores"></ul>
+      </section>
+
+      <section class="panel wheel-panel" aria-labelledby="wheel-title">
+        <h2 id="wheel-title">Барабан</h2>
+        <div class="wheel-frame" aria-hidden="true">
+          <div class="pointer"></div>
+          <div id="wheel" class="wheel">
+            <span class="wheel-hub">✦</span>
+          </div>
+        </div>
+        <button id="spin" class="primary spin" type="button" disabled>Крутить барабан</button>
+        <p id="sector" class="sector">Барабан доступен после начала раунда</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
