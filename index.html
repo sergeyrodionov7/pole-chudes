@@ -5,21 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#092821">
   <title>Поле чудес</title>
-  <link rel="stylesheet" href="./style.css?v=4">
-  <script type="module" src="./game.js?v=4"></script>
+  <link rel="stylesheet" href="./style.css?v=5">
+  <script type="module" src="./game.js?v=5"></script>
 </head>
 <body>
   <main class="studio">
     <header class="masthead">
       <div class="brand"><span class="star" aria-hidden="true">❄</span> Новогодний выпуск</div>
-      <button id="sound" class="secondary sound-toggle" type="button" aria-pressed="true">Звук <span id="sound-state" aria-hidden="true">вкл.</span></button>
+      <div class="header-actions">
+        <button id="sound" class="secondary sound-toggle" type="button" aria-pressed="true">Звук <span id="sound-state" aria-hidden="true">вкл.</span></button>
+        <button id="restart" class="secondary" type="button" hidden>↻ Новый раунд</button>
+      </div>
     </header>
 
     <div class="garland" aria-hidden="true"></div>
 
     <div class="title-row">
       <h1>Поле <em>чудес</em></h1>
-      <button id="restart" class="secondary" type="button" hidden>↻ Новый раунд</button>
     </div>
 
     <section id="victory" class="victory" aria-labelledby="victory-title" tabindex="-1" hidden>
@@ -66,27 +68,29 @@
       </div>
 
       <section id="round" class="panel round" aria-labelledby="round-title" hidden>
-        <h2 id="round-title" tabindex="-1">Угадайте слово</h2>
-        <p id="clue" class="clue"></p>
-        <div id="word" class="word" role="group" aria-label="Загаданное слово"></div>
+        <div class="board">
+          <h2 id="round-title" tabindex="-1">Угадайте слово</h2>
+          <p id="clue" class="clue"></p>
+          <div id="word" class="word" role="group" aria-label="Загаданное слово"></div>
+          <div id="alphabet" class="alphabet" role="group" aria-label="Русский алфавит"></div>
+        </div>
 
-        <section id="wheel-panel" class="wheel-panel" aria-labelledby="wheel-title">
-          <div class="wheel-frame" aria-hidden="true">
-            <div class="pointer"></div>
-            <div class="wheel-disc">
-              <div id="wheel" class="wheel">
-                <span class="wheel-hub"></span>
+        <section id="wheel-panel" class="wheel-panel" aria-label="Барабан">
+          <div class="wheel-space" aria-hidden="true">
+            <div class="wheel-frame">
+              <div class="pointer"></div>
+              <div class="wheel-disc">
+                <div id="wheel" class="wheel">
+                  <span class="wheel-hub"></span>
+                </div>
               </div>
             </div>
           </div>
           <div class="wheel-controls">
-            <div id="alphabet" class="alphabet" role="group" aria-label="Русский алфавит" hidden></div>
-            <section id="prize-choice" class="prize-choice" aria-labelledby="prize-title" hidden>
-              <h3 id="prize-title">Сектор «Приз»</h3>
+            <div id="prize-choice" class="prize-choice" role="group" aria-label="Выбор приза" hidden>
               <button id="take-prize" class="secondary" type="button">Забрать приз и уйти</button>
               <button id="stay" class="primary" type="button">Остаться и играть на 100 очков</button>
-            </section>
-            <h3 id="wheel-title">Барабан</h3>
+            </div>
             <button id="spin" class="primary spin" type="button" disabled>Крутить барабан</button>
             <details class="sector-rules">
               <summary>Особые секторы</summary>

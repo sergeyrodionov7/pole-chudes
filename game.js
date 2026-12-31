@@ -141,14 +141,12 @@ function renderRound() {
   const choosingLetter = game.phase === 'choose';
   const choosingTile = game.phase === 'choose-tile';
 
-  alphabet.hidden = !choosingLetter;
-
   for (const [index, tile] of Array.from(wordBoard.children).entries()) {
     const letter = game.word[index];
     const revealed = finished || game.guesses.has(letter);
     tile.classList.toggle('open', revealed);
     tile.disabled = revealed || !choosingTile;
-    tile.textContent = revealed ? letter : '❄';
+    tile.firstElementChild.textContent = revealed ? letter : '❄';
     tile.setAttribute('aria-label', revealed ? letter : `Закрытая ячейка ${index + 1}`);
   }
 
@@ -160,6 +158,7 @@ function renderRound() {
   }
 
   spin.disabled = game.phase !== 'spin';
+  spin.hidden = game.phase === 'choose-prize';
   prizeChoice.hidden = game.phase !== 'choose-prize';
   const instructions = {
     spin: 'Крутите барабан.',
@@ -222,6 +221,7 @@ function startRound(event) {
     const tile = document.createElement('button');
     tile.type = 'button';
     tile.className = 'tile';
+    tile.append(document.createElement('span'));
     tile.addEventListener('click', () => guessLetter(letter));
     return tile;
   }));
@@ -322,7 +322,7 @@ function landOnSector(result) {
       break;
     case 'prize':
       game.phase = 'choose-prize';
-      feedback.textContent = '';
+      feedback.textContent = 'Сектор «Приз».';
       cue('prize');
       break;
     case 'tile':
