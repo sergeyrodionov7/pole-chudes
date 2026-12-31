@@ -1,4 +1,4 @@
-import { playSound, stopSound } from './sound.js';
+import { playSound, stopSound } from './sound.js?v=2';
 
 const SECTORS = [
   { label: '10', color: '#ffb859', points: 10 },
