@@ -82,6 +82,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.45rem); letter-spacing: -.025em; }
 }
 .setup { width: min(100%, 780px); justify-self: center; }
 .round {
+  padding: clamp(13px, 2vw, 25px);
   background:
     radial-gradient(circle at 22px 16px, #ffe3ad55 0 1px, transparent 2px) 0 0 / 77px 61px,
     radial-gradient(ellipse at top, #60313b 0, #3f242f 52%, #2b2029 100%);
@@ -135,29 +136,36 @@ textarea { resize: vertical; }
 .secondary:hover { background: #314c3f; }
 .start { display: flex; justify-content: space-between; margin-top: 3px; }
 .wheel-panel {
-  background:
-    radial-gradient(circle at 24px 23px, #ffdc8d36 0 1px, transparent 2.5px) 0 0 / 73px 87px,
-    radial-gradient(ellipse at 50% 45%, #335e46, var(--panel) 75%);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 370px));
+  justify-content: center;
   align-items: center;
-  text-align: center;
+  gap: clamp(12px, 3vw, 38px);
+  padding: 14px 0 8px;
+}
+.wheel-controls { width: min(100%, 340px); justify-self: center; }
+.wheel-controls h3, .prize-choice h3 {
+  margin: 0 0 12px;
+  color: var(--gold);
+  font: 400 clamp(1.35rem, 3vw, 2rem) Georgia, serif;
 }
 .wheel-frame {
   position: relative;
   container-type: inline-size;
-  width: min(calc(100% - 28px), 64svh, 680px);
+  width: min(calc(100% - 24px), 35svh, 370px);
   aspect-ratio: 1;
-  margin: auto 0;
+  margin: 0 auto;
   border: 2px solid #ffe2a0;
   border-radius: 50%;
   box-shadow: 0 0 0 4px #764726, 0 0 0 6px #dca35d, 0 0 28px #f4bc6666, 0 14px 32px #080f1c99;
 }
-.wheel-panel h2 { margin-bottom: 20px; }
-.wheel {
+.wheel-disc, .wheel {
   position: absolute;
   inset: 0;
   border-radius: 50%;
+}
+.wheel-disc { overflow: hidden; }
+.wheel {
   transition: transform var(--spin-duration) cubic-bezier(.15,.55,.13,1);
 }
 .wheel::after {
@@ -200,16 +208,12 @@ textarea { resize: vertical; }
   background: radial-gradient(circle at 32% 28%, #fff, #f8fcff 54%, #d2e8f4);
   box-shadow: 0 2px 6px #142a3866;
 }
-.spin { margin-top: 25px; width: min(100%, 530px); }
+.spin { width: 100%; }
 .prize-choice {
   display: grid;
   justify-items: center;
-  align-content: center;
-  min-height: min(50svh, 460px);
-  gap: 12px;
-  background:
-    radial-gradient(circle at 22px 16px, #ffdb8d55 0 1px, transparent 2px) 0 0 / 77px 61px,
-    radial-gradient(ellipse at top, #783546, #402832 72%);
+  gap: 8px;
+  padding: 12px 0;
 }
 .prize-choice button { width: min(100%, 440px); }
 .sector-rules {
@@ -242,12 +246,12 @@ textarea { resize: vertical; }
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--tile-gap);
-  padding: clamp(10px, 2.1vw, 32px) 0 clamp(16px, 2.8vw, 40px);
+  padding: clamp(7px, 1vw, 16px) 0 clamp(12px, 2vw, 28px);
 }
 .tile {
   display: grid;
   place-items: center;
-  width: clamp(56px, calc((100% - (var(--tile-columns) - 1) * var(--tile-gap)) / var(--tile-columns)), 260px);
+  width: clamp(56px, calc((100% - (var(--tile-columns) - 1) * var(--tile-gap)) / var(--tile-columns)), min(230px, 23svh));
   aspect-ratio: 1 / 1.06;
   padding: 0;
   color: #ffe3a3;
@@ -270,6 +274,8 @@ textarea { resize: vertical; }
 }
 .tile:hover:not(:disabled), .tile:focus-visible { background: #9e4b59; }
 .game-status {
+  min-height: 4.25rem;
+  align-content: center;
   padding: 10px 12px;
   background: #19382e;
   border: 1px solid var(--edge);
@@ -369,6 +375,9 @@ textarea { resize: vertical; }
 #victory-points { margin: 14px 0 0; font-weight: 700; }
 @media (max-width: 780px) {
   .studio { padding: 20px 16px 32px; }
+}
+@media (max-width: 600px) {
+  .wheel-panel { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 470px) {
   .masthead { letter-spacing: .02em; font-size: .68rem; }

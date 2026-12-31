@@ -143,20 +143,16 @@ function renderRound() {
   const choosingTile = game.phase === 'choose-tile';
 
   wheelPanel.hidden = game.phase !== 'spin' && game.phase !== 'spinning';
-  round.hidden = !choosingLetter && !choosingTile && !finished;
   alphabet.hidden = !choosingLetter;
 
-  wordBoard.replaceChildren(...Array.from(game.word, (letter, index) => {
-    const tile = document.createElement('button');
+  for (const [index, tile] of Array.from(wordBoard.children).entries()) {
+    const letter = game.word[index];
     const revealed = finished || game.guesses.has(letter);
-    tile.type = 'button';
-    tile.className = revealed ? 'tile open' : 'tile';
+    tile.classList.toggle('open', revealed);
     tile.disabled = revealed || !choosingTile;
     tile.textContent = revealed ? letter : '❄';
     tile.setAttribute('aria-label', revealed ? letter : `Закрытая ячейка ${index + 1}`);
-    if (!tile.disabled) tile.addEventListener('click', () => guessLetter(letter));
-    return tile;
-  }));
+  }
 
   for (const [letter, button] of letterButtons) {
     const guessed = game.guesses.has(letter);
@@ -224,6 +220,13 @@ function startRound(event) {
 
   clue.textContent = hintInput.value.trim();
   wordBoard.style.setProperty('--tile-columns', Math.min(game.word.length, 12));
+  wordBoard.replaceChildren(...Array.from(game.word, letter => {
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'tile';
+    tile.addEventListener('click', () => guessLetter(letter));
+    return tile;
+  }));
   secretInput.value = '';
   updateSecretMask();
   setSecretVisibility(false);
@@ -231,6 +234,7 @@ function startRound(event) {
   feedback.textContent = '';
   setup.hidden = true;
   status.hidden = false;
+  round.hidden = false;
   scorePanel.hidden = false;
   studio.classList.add('in-round');
   restart.hidden = false;

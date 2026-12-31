@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#092821">
   <title>Поле чудес</title>
-  <link rel="stylesheet" href="./style.css?v=2">
-  <script type="module" src="./game.js?v=2"></script>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script type="module" src="./game.js?v=3"></script>
 </head>
 <body>
   <main class="studio">
@@ -70,32 +70,36 @@
         <p id="clue" class="clue"></p>
         <div id="word" class="word" role="group" aria-label="Загаданное слово"></div>
         <div id="alphabet" class="alphabet" role="group" aria-label="Русский алфавит"></div>
-      </section>
 
-      <section id="wheel-panel" class="panel wheel-panel" aria-labelledby="wheel-title" hidden>
-        <h2 id="wheel-title">Барабан</h2>
-        <div class="wheel-frame" aria-hidden="true">
-          <div class="pointer"></div>
-          <div id="wheel" class="wheel">
-            <span class="wheel-hub"></span>
+        <section id="wheel-panel" class="wheel-panel" aria-labelledby="wheel-title" hidden>
+          <div class="wheel-frame" aria-hidden="true">
+            <div class="pointer"></div>
+            <div class="wheel-disc">
+              <div id="wheel" class="wheel">
+                <span class="wheel-hub"></span>
+              </div>
+            </div>
           </div>
-        </div>
-        <button id="spin" class="primary spin" type="button" disabled>Крутить барабан</button>
-        <details class="sector-rules">
-          <summary>Особые секторы</summary>
-          <dl>
-            <div><dt>Банкрот</dt><dd>Обнуляет очки и передаёт ход.</dd></div>
-            <div><dt>0</dt><dd>Передаёт ход.</dd></div>
-            <div><dt>Буква</dt><dd>Нажмите на закрытую ячейку, чтобы открыть букву без очков.</dd></div>
-            <div><dt>Приз</dt><dd>Заберите приз и выйдите из раунда или сыграйте на 100 очков за букву.</dd></div>
-          </dl>
-        </details>
-      </section>
+          <div class="wheel-controls">
+            <h3 id="wheel-title">Барабан</h3>
+            <button id="spin" class="primary spin" type="button" disabled>Крутить барабан</button>
+            <details class="sector-rules">
+              <summary>Особые секторы</summary>
+              <dl>
+                <div><dt>Банкрот</dt><dd>Обнуляет очки и передаёт ход.</dd></div>
+                <div><dt>0</dt><dd>Передаёт ход.</dd></div>
+                <div><dt>Буква</dt><dd>Нажмите на закрытую ячейку, чтобы открыть букву без очков.</dd></div>
+                <div><dt>Приз</dt><dd>Заберите приз и выйдите из раунда или сыграйте на 100 очков за букву.</dd></div>
+              </dl>
+            </details>
+          </div>
+        </section>
 
-      <section id="prize-choice" class="panel prize-choice" aria-labelledby="prize-title" hidden>
-        <h2 id="prize-title">Сектор «Приз»</h2>
-        <button id="take-prize" class="secondary" type="button">Забрать приз и уйти</button>
-        <button id="stay" class="primary" type="button">Остаться и играть на 100 очков</button>
+        <section id="prize-choice" class="prize-choice" aria-labelledby="prize-title" hidden>
+          <h3 id="prize-title">Сектор «Приз»</h3>
+          <button id="take-prize" class="secondary" type="button">Забрать приз и уйти</button>
+          <button id="stay" class="primary" type="button">Остаться и играть на 100 очков</button>
+        </section>
       </section>
 
       <section id="score-panel" class="panel score-panel" aria-labelledby="scores-title" hidden>
