@@ -158,8 +158,8 @@ function renderRound() {
   }
 
   spin.disabled = game.phase !== 'spin';
-  spin.hidden = game.phase === 'choose-prize';
-  prizeChoice.hidden = game.phase !== 'choose-prize';
+  spin.inert = game.phase === 'choose-prize';
+  prizeChoice.inert = game.phase !== 'choose-prize';
   const instructions = {
     spin: 'Крутите барабан.',
     spinning: 'Барабан вращается…',
@@ -409,7 +409,6 @@ function resetRound() {
   round.hidden = true;
   scorePanel.hidden = true;
   victory.hidden = true;
-  prizeChoice.hidden = true;
   studio.classList.remove('in-round');
   restart.hidden = true;
   spin.disabled = true;

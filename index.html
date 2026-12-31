@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#092821">
   <title>Поле чудес</title>
-  <link rel="stylesheet" href="./style.css?v=6">
-  <script type="module" src="./game.js?v=5"></script>
+  <link rel="stylesheet" href="./style.css?v=7">
+  <script type="module" src="./game.js?v=6"></script>
 </head>
 <body>
   <main class="studio">
@@ -87,11 +87,13 @@
             </div>
           </div>
           <div class="wheel-controls">
-            <div id="prize-choice" class="prize-choice" role="group" aria-label="Выбор приза" hidden>
-              <button id="take-prize" class="secondary" type="button">Забрать приз и уйти</button>
-              <button id="stay" class="primary" type="button">Остаться и играть на 100 очков</button>
+            <div class="wheel-action">
+              <div id="prize-choice" class="prize-choice" role="group" aria-label="Выбор приза" inert>
+                <button id="take-prize" class="secondary" type="button">Забрать приз и уйти</button>
+                <button id="stay" class="primary" type="button">Остаться и играть на 100 очков</button>
+              </div>
+              <button id="spin" class="primary spin" type="button" disabled>Крутить барабан</button>
             </div>
-            <button id="spin" class="primary spin" type="button" disabled>Крутить барабан</button>
             <details class="sector-rules">
               <summary>Особые секторы</summary>
               <dl>
