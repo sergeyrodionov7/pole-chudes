@@ -46,7 +46,6 @@ const alphabet = document.querySelector('#alphabet');
 const scores = document.querySelector('#scores');
 const spin = document.querySelector('#spin');
 const wheel = document.querySelector('#wheel');
-const wheelPanel = document.querySelector('#wheel-panel');
 const prizeChoice = document.querySelector('#prize-choice');
 const takePrizeButton = document.querySelector('#take-prize');
 const stayButton = document.querySelector('#stay');
@@ -142,7 +141,6 @@ function renderRound() {
   const choosingLetter = game.phase === 'choose';
   const choosingTile = game.phase === 'choose-tile';
 
-  wheelPanel.hidden = game.phase !== 'spin' && game.phase !== 'spinning';
   alphabet.hidden = !choosingLetter;
 
   for (const [index, tile] of Array.from(wordBoard.children).entries()) {
@@ -409,7 +407,6 @@ function resetRound() {
   setup.hidden = false;
   status.hidden = true;
   round.hidden = true;
-  wheelPanel.hidden = true;
   scorePanel.hidden = true;
   victory.hidden = true;
   prizeChoice.hidden = true;

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#092821">
   <title>Поле чудес</title>
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script type="module" src="./game.js?v=3"></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script type="module" src="./game.js?v=4"></script>
 </head>
 <body>
   <main class="studio">
@@ -69,9 +69,8 @@
         <h2 id="round-title" tabindex="-1">Угадайте слово</h2>
         <p id="clue" class="clue"></p>
         <div id="word" class="word" role="group" aria-label="Загаданное слово"></div>
-        <div id="alphabet" class="alphabet" role="group" aria-label="Русский алфавит"></div>
 
-        <section id="wheel-panel" class="wheel-panel" aria-labelledby="wheel-title" hidden>
+        <section id="wheel-panel" class="wheel-panel" aria-labelledby="wheel-title">
           <div class="wheel-frame" aria-hidden="true">
             <div class="pointer"></div>
             <div class="wheel-disc">
@@ -81,6 +80,12 @@
             </div>
           </div>
           <div class="wheel-controls">
+            <div id="alphabet" class="alphabet" role="group" aria-label="Русский алфавит" hidden></div>
+            <section id="prize-choice" class="prize-choice" aria-labelledby="prize-title" hidden>
+              <h3 id="prize-title">Сектор «Приз»</h3>
+              <button id="take-prize" class="secondary" type="button">Забрать приз и уйти</button>
+              <button id="stay" class="primary" type="button">Остаться и играть на 100 очков</button>
+            </section>
             <h3 id="wheel-title">Барабан</h3>
             <button id="spin" class="primary spin" type="button" disabled>Крутить барабан</button>
             <details class="sector-rules">
@@ -93,12 +98,6 @@
               </dl>
             </details>
           </div>
-        </section>
-
-        <section id="prize-choice" class="prize-choice" aria-labelledby="prize-title" hidden>
-          <h3 id="prize-title">Сектор «Приз»</h3>
-          <button id="take-prize" class="secondary" type="button">Забрать приз и уйти</button>
-          <button id="stay" class="primary" type="button">Остаться и играть на 100 очков</button>
         </section>
       </section>
 

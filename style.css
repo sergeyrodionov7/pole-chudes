@@ -137,13 +137,13 @@ textarea { resize: vertical; }
 .start { display: flex; justify-content: space-between; margin-top: 3px; }
 .wheel-panel {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 370px));
+  grid-template-columns: minmax(0, 555px) minmax(0, 540px);
   justify-content: center;
   align-items: center;
   gap: clamp(12px, 3vw, 38px);
   padding: 14px 0 8px;
 }
-.wheel-controls { width: min(100%, 340px); justify-self: center; }
+.wheel-controls { width: 100%; }
 .wheel-controls h3, .prize-choice h3 {
   margin: 0 0 12px;
   color: var(--gold);
@@ -152,7 +152,7 @@ textarea { resize: vertical; }
 .wheel-frame {
   position: relative;
   container-type: inline-size;
-  width: min(calc(100% - 24px), 35svh, 370px);
+  width: min(calc(100% - 18px), 54svh, 530px);
   aspect-ratio: 1;
   margin: 0 auto;
   border: 2px solid #ffe2a0;
@@ -208,7 +208,7 @@ textarea { resize: vertical; }
   background: radial-gradient(circle at 32% 28%, #fff, #f8fcff 54%, #d2e8f4);
   box-shadow: 0 2px 6px #142a3866;
 }
-.spin { width: 100%; }
+.spin { width: min(100%, 340px); }
 .prize-choice {
   display: grid;
   justify-items: center;
@@ -217,8 +217,8 @@ textarea { resize: vertical; }
 }
 .prize-choice button { width: min(100%, 440px); }
 .sector-rules {
-  width: min(100%, 530px);
-  margin-top: 12px;
+  width: min(100%, 340px);
+  margin: 12px auto 0;
   border-top: 1px solid var(--edge);
   padding-top: 10px;
   text-align: left;
@@ -290,8 +290,7 @@ textarea { resize: vertical; }
   display: grid;
   grid-template-columns: repeat(11, minmax(0, 1fr));
   gap: 6px;
-  width: min(100%, 980px);
-  margin: 0 auto;
+  margin-bottom: 20px;
 }
 .letter {
   min-height: clamp(38px, 5vw, 56px);
@@ -378,6 +377,7 @@ textarea { resize: vertical; }
 }
 @media (max-width: 600px) {
   .wheel-panel { grid-template-columns: minmax(0, 1fr); }
+  .wheel-controls { grid-row: 1; }
 }
 @media (max-width: 470px) {
   .masthead { letter-spacing: .02em; font-size: .68rem; }
