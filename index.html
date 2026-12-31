@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101c2a">
+  <meta name="theme-color" content="#092821">
   <title>Поле чудес</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./game.js"></script>
@@ -22,14 +22,27 @@
       <button id="restart" class="secondary" type="button" hidden>↻ Новый раунд</button>
     </div>
 
-    <div class="stage">
+    <section id="victory" class="victory" aria-labelledby="victory-title" tabindex="-1" hidden>
+      <span class="victory-star" aria-hidden="true">✦</span>
+      <h2 id="victory-title"></h2>
+      <p id="victory-name"></p>
+      <p id="victory-points"></p>
+    </section>
+
+    <div id="stage" class="stage">
       <section id="setup" class="panel setup" aria-labelledby="setup-title">
         <h2 id="setup-title">Подготовка раунда</h2>
         <p class="intro">Ведущий заполняет форму, пока игроки не смотрят на экран.</p>
         <form id="setup-form" autocomplete="off">
           <div class="field">
             <label for="secret">Секретное слово</label>
-            <input id="secret" type="password" placeholder="Например, калейдоскоп" pattern="[А-Яа-яЁё]{1,24}" maxlength="24" title="От 1 до 24 русских букв, без пробелов" required>
+            <div class="secret-field">
+              <div id="secret-entry" class="secret-entry masked">
+                <input id="secret" type="text" placeholder="Например, калейдоскоп" pattern="[А-Яа-яЁё]{1,24}" maxlength="24" title="От 1 до 24 русских букв, без пробелов" spellcheck="false" autocapitalize="off" autocorrect="off" required>
+                <span id="secret-mask" class="secret-mask" aria-hidden="true"></span>
+              </div>
+              <button id="toggle-secret" class="secondary secret-toggle" type="button" aria-controls="secret" hidden>Показать</button>
+            </div>
           </div>
           <div class="field">
             <label for="hint">Подсказка</label>
@@ -55,6 +68,10 @@
           <p id="feedback"></p>
           <p id="turn"></p>
         </div>
+      </section>
+
+      <section id="controls" class="panel controls" aria-labelledby="alphabet-title" hidden>
+        <h2 id="alphabet-title">Буквы и счёт</h2>
         <div id="alphabet" class="alphabet" role="group" aria-label="Русский алфавит"></div>
         <h3 class="scores-title">Счёт игроков</h3>
         <ul id="scores" class="scores"></ul>
@@ -70,13 +87,17 @@
         </div>
         <button id="spin" class="primary spin" type="button" disabled>Крутить барабан</button>
         <p id="sector" class="sector">Барабан доступен после начала раунда</p>
+        <div id="prize-choice" class="prize-choice" role="group" aria-label="Выбор приза" hidden>
+          <button id="take-prize" class="secondary" type="button">Забрать приз и уйти</button>
+          <button id="stay" class="primary" type="button">Остаться и играть на 100 очков</button>
+        </div>
         <details class="sector-rules">
           <summary>Особые секторы</summary>
           <dl>
             <div><dt>Банкрот</dt><dd>Обнуляет очки и передаёт ход.</dd></div>
             <div><dt>0</dt><dd>Передаёт ход.</dd></div>
-            <div><dt>Буква</dt><dd>Можно открыть букву без очков.</dd></div>
-            <div><dt>Приз</dt><dd>Даёт приз и ещё одно вращение.</dd></div>
+            <div><dt>Буква</dt><dd>Нажмите на закрытую ячейку, чтобы открыть букву без очков.</dd></div>
+            <div><dt>Приз</dt><dd>Заберите приз и выйдите из раунда или сыграйте на 100 очков за букву.</dd></div>
           </dl>
         </details>
       </section>

@@ -1,5 +1,5 @@
 const effects = new Map(
-  ['spin', 'stop', 'hit', 'miss', 'bankrupt', 'prize', 'finish'].map(name => {
+  ['spin', 'stop', 'hit', 'miss', 'bankrupt', 'prize', 'finish', 'victory'].map(name => {
     const audio = new Audio(new URL(`./sounds/${name}.wav`, import.meta.url));
     audio.preload = 'auto';
     audio.volume = 0.55;
