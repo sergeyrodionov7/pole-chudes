@@ -45,6 +45,11 @@ const turn = document.querySelector('#turn');
 const alphabet = document.querySelector('#alphabet');
 const scores = document.querySelector('#scores');
 const spin = document.querySelector('#spin');
+const nameWordButton = document.querySelector('#name-word');
+const wordDialog = document.querySelector('#word-dialog');
+const answerForm = document.querySelector('#answer-form');
+const answerInput = document.querySelector('#word-answer');
+const cancelAnswer = document.querySelector('#cancel-answer');
 const wheel = document.querySelector('#wheel');
 const prizeChoice = document.querySelector('#prize-choice');
 const takePrizeButton = document.querySelector('#take-prize');
@@ -158,6 +163,7 @@ function renderRound() {
   }
 
   spin.disabled = game.phase !== 'spin';
+  nameWordButton.disabled = !canNameWord();
   spin.inert = game.phase === 'choose-prize';
   prizeChoice.inert = game.phase !== 'choose-prize';
   const instructions = {
@@ -179,16 +185,16 @@ function renderRound() {
     const row = document.createElement('li');
     row.className = 'score';
     row.classList.toggle('current', !finished && index === game.activePlayer);
-    row.classList.toggle('withdrawn', entry.withdrew);
+    row.classList.toggle('withdrawn', Boolean(entry.exitReason));
     const name = document.createElement('span');
     name.textContent = entry.name;
     const points = document.createElement('strong');
     points.textContent = entry.score;
-    if (entry.withdrew) {
-      const prize = document.createElement('span');
-      prize.className = 'prize-badge';
-      prize.textContent = 'Приз получен';
-      name.append(' ', prize);
+    if (entry.exitReason) {
+      const badge = document.createElement('span');
+      badge.className = 'exit-badge';
+      badge.textContent = entry.exitReason === 'prize' ? 'Приз получен' : 'Выбыл';
+      name.append(' ', badge);
     }
     row.append(name, points);
     return row;
@@ -208,7 +214,7 @@ function startRound(event) {
 
   game = {
     word: secretInput.value.toUpperCase(),
-    players: activeInputs.map(input => ({ name: input.value.trim(), score: 0, withdrew: false })),
+    players: activeInputs.map(input => ({ name: input.value.trim(), score: 0, exitReason: null })),
     activePlayer: 0,
     guesses: new Set(),
     pointsPerLetter: 0,
@@ -259,7 +265,7 @@ function passTurn() {
   const { players, activePlayer } = game;
   for (let offset = 1; offset <= players.length; offset += 1) {
     const index = (activePlayer + offset) % players.length;
-    if (!players[index].withdrew) {
+    if (!players[index].exitReason) {
       game.activePlayer = index;
       return;
     }
@@ -281,10 +287,14 @@ function focusSpin() {
 function takePrize() {
   if (game?.phase !== 'choose-prize') return;
 
-  const player = game.players[game.activePlayer];
-  player.withdrew = true;
+  const { name } = game.players[game.activePlayer];
+  leaveRound('prize', `${name} забирает приз и выходит из раунда.`);
+}
+
+function leaveRound(reason, message) {
+  game.players[game.activePlayer].exitReason = reason;
   game.phase = 'spin';
-  feedback.textContent = `${player.name} забирает приз и выходит из раунда.`;
+  feedback.textContent = message;
   passTurn();
   renderRound();
   if (game.phase === 'finished') {
@@ -292,6 +302,36 @@ function takePrize() {
   } else {
     focusSpin();
   }
+}
+
+function canNameWord() {
+  return ['spin', 'choose', 'choose-tile'].includes(game?.phase);
+}
+
+function openWordDialog() {
+  if (!canNameWord()) return;
+
+  answerForm.reset();
+  wordDialog.showModal();
+}
+
+function guessWord(event) {
+  event.preventDefault();
+  if (!canNameWord() || !wordDialog.open) return;
+
+  const answer = answerInput.value.toUpperCase();
+  const { name } = game.players[game.activePlayer];
+  wordDialog.close();
+  if (answer !== game.word) {
+    cue('miss');
+    leaveRound('wrong-word', `${name} назвал неверное слово и выходит из раунда.`);
+    return;
+  }
+
+  game.phase = 'finished';
+  feedback.textContent = `${name} угадал слово целиком.`;
+  renderRound();
+  showRoundResult();
 }
 
 function stayForLetter() {
@@ -430,6 +470,9 @@ toggleSecret.hidden = false;
 form.addEventListener('input', clearFieldError);
 form.addEventListener('submit', startRound);
 spin.addEventListener('click', spinWheel);
+nameWordButton.addEventListener('click', openWordDialog);
+answerForm.addEventListener('submit', guessWord);
+cancelAnswer.addEventListener('click', () => wordDialog.close());
 takePrizeButton.addEventListener('click', takePrize);
 stayButton.addEventListener('click', stayForLetter);
 restart.addEventListener('click', resetRound);

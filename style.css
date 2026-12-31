@@ -109,6 +109,9 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.45rem); letter-spacing: -.025em; }
   text-align: center;
 }
 .board { align-self: center; min-width: 0; }
+.board-heading { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.board-heading button { padding: 4px 8px; font-size: .82rem; white-space: nowrap; }
+.board-heading button:disabled { opacity: .6; }
 .round h2 { font-size: clamp(1.15rem, 2.7vw, 2.4rem); }
 .intro { color: var(--muted); margin: 7px 0 21px; font-size: .92rem; }
 form { display: grid; gap: 14px; }
@@ -381,9 +384,21 @@ textarea { resize: vertical; }
 }
 .score > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .score strong { flex: none; font-variant-numeric: tabular-nums; }
-.prize-badge { margin-left: .35em; color: var(--gold); font-size: .85em; }
+.exit-badge { margin-left: .35em; color: var(--gold); font-size: .85em; }
 .score.current { border-color: #c2a263; color: var(--gold); }
 .score.withdrawn { color: var(--muted); }
+
+#word-dialog {
+  width: min(calc(100% - 24px), 420px);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--ink);
+  padding: clamp(14px, 3vw, 24px);
+}
+#word-dialog::backdrop { background: #04150ed9; }
+#word-dialog-help { margin: 0; color: var(--muted); }
+.answer-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
 .victory {
   grid-area: victory;

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#092821">
   <title>Поле чудес</title>
-  <link rel="stylesheet" href="./style.css?v=7">
-  <script type="module" src="./game.js?v=6"></script>
+  <link rel="stylesheet" href="./style.css?v=8">
+  <script type="module" src="./game.js?v=7"></script>
 </head>
 <body>
   <main class="studio">
@@ -69,7 +69,10 @@
 
       <section id="round" class="panel round" aria-labelledby="round-title" hidden>
         <div class="board">
-          <h2 id="round-title" tabindex="-1">Угадайте слово</h2>
+          <div class="board-heading">
+            <h2 id="round-title" tabindex="-1">Угадайте слово</h2>
+            <button id="name-word" class="secondary" type="button" disabled>Назвать слово</button>
+          </div>
           <p id="clue" class="clue"></p>
           <div id="word" class="word" role="group" aria-label="Загаданное слово"></div>
           <div id="alphabet" class="alphabet" role="group" aria-label="Русский алфавит"></div>
@@ -112,6 +115,20 @@
         <ul id="scores" class="scores"></ul>
       </section>
     </div>
+    <dialog id="word-dialog" aria-labelledby="word-dialog-title" aria-describedby="word-dialog-help">
+      <form id="answer-form" autocomplete="off">
+        <h2 id="word-dialog-title">Назвать слово</h2>
+        <p id="word-dialog-help">Если ответ неверный, вы выйдете из раунда.</p>
+        <div class="field">
+          <label for="word-answer">Ваш ответ</label>
+          <input id="word-answer" type="text" pattern="[А-Яа-яЁё]{1,24}" maxlength="24" title="От 1 до 24 русских букв, без пробелов" spellcheck="false" required autofocus>
+        </div>
+        <div class="answer-actions">
+          <button id="cancel-answer" class="secondary" type="button">Отмена</button>
+          <button class="primary" type="submit">Ответить</button>
+        </div>
+      </form>
+    </dialog>
   </main>
 </body>
 </html>
