@@ -322,10 +322,12 @@ textarea { resize: vertical; }
   background: #19382e;
   border: 1px solid var(--edge);
   border-radius: 12px;
+  font-size: clamp(1.14rem, 2.1vw, 1.9rem);
+  line-height: 1.17;
   text-align: center;
   overflow-wrap: anywhere;
 }
-#feedback { color: var(--muted); margin: 4px 0 0; }
+#feedback { color: var(--muted); font-size: max(.95rem, .8em); margin: 4px 0 0; }
 #feedback:empty { display: none; }
 #turn { margin: 0; font-weight: 750; color: var(--gold); }
 .alphabet {
@@ -434,7 +436,6 @@ textarea { resize: vertical; }
   .tile { width: min(calc((100% - (var(--columns) - 1) * var(--tile-gap)) / var(--columns)), 10dvh); }
   .clue { font-size: .85rem; }
   .letter { min-height: clamp(24px, 3.8dvh, 43px); }
-  .game-status { font-size: .88rem; }
   .spin { width: auto; }
   .scores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .score { font-size: .78rem; }
@@ -448,7 +449,7 @@ textarea { resize: vertical; }
 }
 @media (max-height: 650px) {
   .in-round .star { display: none; }
-  .in-round .game-status { min-height: 2.2rem; font-size: .85rem; }
+  .in-round .game-status { min-height: 2.2rem; font-size: clamp(1.04rem, 2.05vw, 1.55rem); }
   .in-round .score-panel { padding-block: 3px; }
   .scores-title { font-size: .77rem; }
   .sector-rules { font-size: .77rem; }
@@ -457,7 +458,6 @@ textarea { resize: vertical; }
 @media (max-width: 390px) and (max-height: 650px) {
   .round { padding: 5px; }
   .clue { padding-block: 3px; font-size: .76rem; line-height: 1.16; }
-  .in-round .game-status { font-size: .76rem; }
   .in-round .scores-title { display: none; }
   .score { font-size: .72rem; }
   .wheel-panel {
