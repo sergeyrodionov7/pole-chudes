@@ -10,6 +10,7 @@ const SECTORS = [
   { label: '10', color: '#f96794', points: 10 },
   { label: 'Буква', color: '#ffb859', action: 'tile' },
   { label: '0', color: '#aaca4b', action: 'pass' },
+  { label: '50', color: '#ffb859', points: 50 },
   { label: 'Приз', color: '#51abef', action: 'prize' },
   { label: '50', color: '#f96794', points: 50 },
 ];
@@ -18,7 +19,7 @@ const SECTOR_ANGLE = 360 / SECTORS.length;
 const POINTER_ANGLE = 90;
 const PRIZE_LETTER_POINTS = 100;
 
-const stage = document.querySelector('#stage');
+const studio = document.querySelector('.studio');
 const setup = document.querySelector('#setup');
 const form = document.querySelector('#setup-form');
 const secretInput = document.querySelector('#secret');
@@ -29,7 +30,8 @@ const hintInput = document.querySelector('#hint');
 const playerCount = document.querySelector('#player-count');
 const playerFields = document.querySelector('#player-fields');
 const round = document.querySelector('#round');
-const controls = document.querySelector('#controls');
+const status = document.querySelector('#game-status');
+const scorePanel = document.querySelector('#score-panel');
 const roundTitle = document.querySelector('#round-title');
 const restart = document.querySelector('#restart');
 const victory = document.querySelector('#victory');
@@ -44,7 +46,7 @@ const alphabet = document.querySelector('#alphabet');
 const scores = document.querySelector('#scores');
 const spin = document.querySelector('#spin');
 const wheel = document.querySelector('#wheel');
-const sector = document.querySelector('#sector');
+const wheelPanel = document.querySelector('#wheel-panel');
 const prizeChoice = document.querySelector('#prize-choice');
 const takePrizeButton = document.querySelector('#take-prize');
 const stayButton = document.querySelector('#stay');
@@ -137,13 +139,19 @@ function renderRound() {
   const player = game.players[game.activePlayer];
   const finished = game.phase === 'finished';
   const noPlayersLeft = game.activePlayer === -1;
+  const choosingLetter = game.phase === 'choose';
+  const choosingTile = game.phase === 'choose-tile';
+
+  wheelPanel.hidden = game.phase !== 'spin' && game.phase !== 'spinning';
+  round.hidden = !choosingLetter && !choosingTile && !finished;
+  alphabet.hidden = !choosingLetter;
 
   wordBoard.replaceChildren(...Array.from(game.word, (letter, index) => {
     const tile = document.createElement('button');
     const revealed = finished || game.guesses.has(letter);
     tile.type = 'button';
     tile.className = revealed ? 'tile open' : 'tile';
-    tile.disabled = revealed || game.phase !== 'choose-tile';
+    tile.disabled = revealed || !choosingTile;
     tile.textContent = revealed ? letter : '❄';
     tile.setAttribute('aria-label', revealed ? letter : `Закрытая ячейка ${index + 1}`);
     if (!tile.disabled) tile.addEventListener('click', () => guessLetter(letter));
@@ -152,7 +160,7 @@ function renderRound() {
 
   for (const [letter, button] of letterButtons) {
     const guessed = game.guesses.has(letter);
-    button.disabled = guessed || game.phase !== 'choose';
+    button.disabled = guessed || !choosingLetter;
     button.classList.toggle('hit', guessed && game.word.includes(letter));
     button.classList.toggle('miss', guessed && !game.word.includes(letter));
   }
@@ -215,19 +223,19 @@ function startRound(event) {
   };
 
   clue.textContent = hintInput.value.trim();
+  wordBoard.style.setProperty('--tile-columns', Math.min(game.word.length, 12));
   secretInput.value = '';
   updateSecretMask();
   setSecretVisibility(false);
   hintInput.value = '';
   feedback.textContent = '';
-  sector.textContent = 'Сектор ещё не выбран';
   setup.hidden = true;
-  round.hidden = false;
-  controls.hidden = false;
-  stage.classList.add('in-round');
+  status.hidden = false;
+  scorePanel.hidden = false;
+  studio.classList.add('in-round');
   restart.hidden = false;
   renderRound();
-  roundTitle.focus();
+  focusSpin();
 }
 
 function spinWheel() {
@@ -239,7 +247,6 @@ function spinWheel() {
 
   game.phase = 'spinning';
   feedback.textContent = '';
-  sector.textContent = 'Барабан вращается…';
   renderRound();
   wheel.style.transform = `rotate(${rotation}deg)`;
   if (!reducedMotion.matches) cue('spin');
@@ -260,7 +267,13 @@ function passTurn() {
 }
 
 function focusAlphabet() {
-  alphabet.querySelector('button:not(:disabled)')?.focus();
+  window.scrollTo(0, 0);
+  alphabet.querySelector('button:not(:disabled)')?.focus({ preventScroll: true });
+}
+
+function focusSpin() {
+  window.scrollTo(0, 0);
+  spin.focus({ preventScroll: true });
 }
 
 function takePrize() {
@@ -275,7 +288,7 @@ function takePrize() {
   if (game.phase === 'finished') {
     showRoundResult();
   } else {
-    spin.focus();
+    focusSpin();
   }
 }
 
@@ -292,7 +305,6 @@ function stayForLetter() {
 function landOnSector(result) {
   const player = game.players[game.activePlayer];
   game.phase = 'spin';
-  sector.textContent = `Сектор: ${result.label}`;
 
   switch (result.action) {
     case 'bankrupt':
@@ -308,7 +320,7 @@ function landOnSector(result) {
       break;
     case 'prize':
       game.phase = 'choose-prize';
-      feedback.textContent = 'Сектор «Приз».';
+      feedback.textContent = '';
       cue('prize');
       break;
     case 'tile':
@@ -328,11 +340,13 @@ function landOnSector(result) {
   if (game.phase === 'choose') {
     focusAlphabet();
   } else if (game.phase === 'choose-tile') {
-    wordBoard.querySelector('button:not(:disabled)')?.focus();
+    window.scrollTo(0, 0);
+    wordBoard.querySelector('button:not(:disabled)')?.focus({ preventScroll: true });
   } else if (game.phase === 'choose-prize') {
-    takePrizeButton.focus();
+    window.scrollTo(0, 0);
+    takePrizeButton.focus({ preventScroll: true });
   } else {
-    spin.focus();
+    focusSpin();
   }
 }
 
@@ -359,7 +373,7 @@ function guessLetter(letter) {
     showRoundResult();
   } else {
     cue(matches ? 'hit' : 'miss');
-    spin.focus();
+    focusSpin();
   }
 }
 
@@ -389,14 +403,15 @@ function resetRound() {
   feedback.textContent = '';
   turn.textContent = '';
   setup.hidden = false;
+  status.hidden = true;
   round.hidden = true;
-  controls.hidden = true;
+  wheelPanel.hidden = true;
+  scorePanel.hidden = true;
   victory.hidden = true;
   prizeChoice.hidden = true;
-  stage.classList.remove('in-round');
+  studio.classList.remove('in-round');
   restart.hidden = true;
   spin.disabled = true;
-  sector.textContent = 'Барабан доступен после начала раунда';
   secretInput.focus();
 }
 

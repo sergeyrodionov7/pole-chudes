@@ -29,6 +29,8 @@ button { cursor: pointer; }
 button:disabled { cursor: default; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .studio { max-width: 1360px; margin: auto; padding: 28px 32px 48px; }
+.studio.in-round { max-width: none; padding-inline: clamp(12px, 2vw, 36px); }
+.in-round .title-row { padding-block: 12px; }
 .masthead, .title-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .masthead {
   padding-bottom: 15px;
@@ -65,9 +67,10 @@ button:disabled { cursor: default; }
 .title-row { padding: 22px 0 27px; }
 h1, h2 { font-family: Georgia, serif; font-weight: 400; margin: 0; }
 h1 { font-size: clamp(2.8rem, 8vw, 6.35rem); line-height: 1; letter-spacing: -.055em; }
+.in-round h1 { font-size: clamp(2.35rem, 5vw, 4.5rem); }
 h1 em { color: var(--gold); font-weight: inherit; }
 h2 { font-size: clamp(1.7rem, 4vw, 2.45rem); letter-spacing: -.025em; }
-.stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .panel {
   background:
     radial-gradient(circle at 22px 16px, #ffdb8d35 0 1px, transparent 2px) 0 0 / 93px 61px,
@@ -77,15 +80,14 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.45rem); letter-spacing: -.025em; }
   padding: clamp(17px, 3vw, 30px);
   box-shadow: inset 0 0 0 4px #ffda7c0e, 0 14px 40px #090e0a58;
 }
-.setup { background-color: #244739; }
+.setup { width: min(100%, 780px); justify-self: center; }
 .round {
-  grid-column: 1 / -1;
   background:
     radial-gradient(circle at 22px 16px, #ffe3ad55 0 1px, transparent 2px) 0 0 / 77px 61px,
     radial-gradient(ellipse at top, #60313b 0, #3f242f 52%, #2b2029 100%);
+  text-align: center;
 }
-.controls { align-self: start; }
-.controls h2 { margin-bottom: 18px; }
+.round h2 { font-size: clamp(1.45rem, 3vw, 2.4rem); }
 .intro { color: var(--muted); margin: 7px 0 21px; font-size: .92rem; }
 form { display: grid; gap: 14px; }
 .field { display: grid; gap: 6px; min-width: 0; }
@@ -144,7 +146,7 @@ textarea { resize: vertical; }
 .wheel-frame {
   position: relative;
   container-type: inline-size;
-  width: min(calc(100% - 28px), 530px);
+  width: min(calc(100% - 28px), 64svh, 680px);
   aspect-ratio: 1;
   margin: auto 0;
   border: 2px solid #ffe2a0;
@@ -199,8 +201,17 @@ textarea { resize: vertical; }
   box-shadow: 0 2px 6px #142a3866;
 }
 .spin { margin-top: 25px; width: min(100%, 530px); }
-.sector { min-height: 1.4em; margin: 10px 0 0; color: var(--muted); font-size: .88rem; }
-.prize-choice { display: grid; width: min(100%, 530px); gap: 8px; margin-top: 12px; }
+.prize-choice {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: min(50svh, 460px);
+  gap: 12px;
+  background:
+    radial-gradient(circle at 22px 16px, #ffdb8d55 0 1px, transparent 2px) 0 0 / 77px 61px,
+    radial-gradient(ellipse at top, #783546, #402832 72%);
+}
+.prize-choice button { width: min(100%, 440px); }
 .sector-rules {
   width: min(100%, 530px);
   margin-top: 12px;
@@ -219,29 +230,32 @@ textarea { resize: vertical; }
   background: #291a23;
   border-left: 3px solid var(--gold);
   padding: 11px 13px;
-  margin: 13px 0 18px;
+  margin: 9px auto 16px;
+  width: fit-content;
+  max-width: 100%;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
 .word {
+  --tile-gap: clamp(7px, 1vw, 15px);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: clamp(8px, 1vw, 14px);
-  padding: clamp(12px, 2.1vw, 30px) 0;
+  gap: var(--tile-gap);
+  padding: clamp(10px, 2.1vw, 32px) 0 clamp(16px, 2.8vw, 40px);
 }
 .tile {
   display: grid;
   place-items: center;
-  width: clamp(56px, 8.6vw, 108px);
-  aspect-ratio: .86;
+  width: clamp(56px, calc((100% - (var(--tile-columns) - 1) * var(--tile-gap)) / var(--tile-columns)), 260px);
+  aspect-ratio: 1 / 1.06;
   padding: 0;
   color: #ffe3a3;
   background: radial-gradient(ellipse at 45% 20%, #8e3d52, #53253c);
   border: 1px solid #d99076;
   border-radius: clamp(9px, 1.25vw, 16px);
   box-shadow: inset 0 0 0 4px #ffe0aa24, 0 6px 0 #21151e;
-  font-size: clamp(1.65rem, 4.7vw, 3.75rem);
+  font-size: clamp(1.65rem, 5.5vw, 6.5rem);
   font-weight: 850;
   line-height: 1;
 }
@@ -255,13 +269,26 @@ textarea { resize: vertical; }
   box-shadow: inset 0 0 0 4px #ffe0aa30, 0 0 16px #f5bb6d70, 0 6px 0 #21151e;
 }
 .tile:hover:not(:disabled), .tile:focus-visible { background: #9e4b59; }
-.game-status { margin-top: 10px; text-align: center; overflow-wrap: anywhere; }
-#feedback { color: var(--muted); margin: 0 0 4px; }
+.game-status {
+  padding: 10px 12px;
+  background: #19382e;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#feedback { color: var(--muted); margin: 4px 0 0; }
 #feedback:empty { display: none; }
 #turn { margin: 0; font-weight: 750; color: var(--gold); }
-.alphabet { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 5px; }
+.alphabet {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 6px;
+  width: min(100%, 980px);
+  margin: 0 auto;
+}
 .letter {
-  min-height: 37px;
+  min-height: clamp(38px, 5vw, 56px);
   padding: 0;
   background: #315740;
   border: 1px solid #79937c;
@@ -273,8 +300,16 @@ textarea { resize: vertical; }
 .letter:disabled { color: #c7ded0; background: #254435; }
 .letter.hit { color: #19382e; background: var(--green); border-color: var(--green); }
 .letter.miss { text-decoration: line-through; color: #b2c1b6; }
-.scores-title { margin: 19px 0 8px; font-size: .88rem; }
-.scores { display: grid; gap: 5px; list-style: none; margin: 0; padding: 0; }
+.score-panel { padding-block: clamp(12px, 2vw, 20px); }
+.scores-title { margin: 0 0 8px; font-size: 1.05rem; }
+.scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 .score {
   display: flex;
   justify-content: space-between;
@@ -334,9 +369,6 @@ textarea { resize: vertical; }
 #victory-points { margin: 14px 0 0; font-weight: 700; }
 @media (max-width: 780px) {
   .studio { padding: 20px 16px 32px; }
-  .stage { grid-template-columns: minmax(0, 1fr); }
-  .wheel-frame { width: min(calc(100% - 24px), 500px); }
-  .in-round .controls { order: 1; }
 }
 @media (max-width: 470px) {
   .masthead { letter-spacing: .02em; font-size: .68rem; }
