@@ -316,7 +316,7 @@ textarea { resize: vertical; }
   font-weight: 850;
   line-height: 1;
 }
-.tile span { font-size: min(4.5rem, 62cqi); }
+.tile span { font-size: min(5.75rem, 83cqi); }
 .tile.open {
   background: linear-gradient(145deg, #fff5d5, #eec784);
   border-color: #ffdd89;
@@ -360,7 +360,12 @@ textarea { resize: vertical; }
 .letter:hover:not(:disabled) { background: #4b7053; }
 .letter:disabled { color: #c7ded0; background: #254435; }
 .letter.hit { color: #19382e; background: var(--green); border-color: var(--green); }
-.letter.miss { text-decoration: line-through; color: #b2c1b6; }
+.letter.miss {
+  color: #fff0ef;
+  background: #8d293d;
+  border-color: #ef7884;
+  text-decoration: line-through;
+}
 .score-panel { padding: 5px 8px; }
 .scores-title { margin: 0 0 4px; font-size: .88rem; }
 .scores {
@@ -383,7 +388,13 @@ textarea { resize: vertical; }
   overflow-wrap: anywhere;
 }
 .score > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.score strong { flex: none; font-variant-numeric: tabular-nums; }
+.score strong {
+  flex: none;
+  color: var(--gold);
+  font-size: clamp(1.05rem, 2.1vw, 1.7rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
 .exit-badge { margin-left: .35em; color: var(--gold); font-size: .85em; }
 .score.current { border-color: #c2a263; color: var(--gold); }
 .score.withdrawn { color: var(--muted); }
@@ -478,6 +489,7 @@ textarea { resize: vertical; }
   .in-round .game-status { font-size: clamp(1.04rem, 2.05vw, 1.55rem); }
   .in-round .score-panel { padding-block: 3px; }
   .scores-title { font-size: .77rem; }
+  .score strong { font-size: clamp(1.05rem, 2vw, 1.3rem); }
   .sector-rules { font-size: .77rem; }
   .prize-choice button { font-size: .78rem; }
 }
